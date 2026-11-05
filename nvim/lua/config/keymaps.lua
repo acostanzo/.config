@@ -17,3 +17,18 @@ vim.keymap.set("v", "<leader>ya", function()
   vim.fn.setreg("+", result)
   vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", false)
 end, { desc = "Yank file path with line range for Claude Code" })
+
+-- Inside the Herdr app, Ctrl+H/J/K/L moves between Neovim splits and crosses into the
+-- neighboring Herdr pane at an edge. The old Herdr uses herdr_navigation.lua instead.
+if vim.env.HC_TERMINAL_ID and not vim.env.HERDR_PANE_ID then
+  local directions = { h = "left", j = "down", k = "up", l = "right" }
+  for key, direction in pairs(directions) do
+    vim.keymap.set("n", "<C-" .. key .. ">", function()
+      local win = vim.api.nvim_get_current_win()
+      vim.cmd("wincmd " .. key)
+      if vim.api.nvim_get_current_win() == win then
+        vim.fn.jobstart({ "herdr-app", "do", "pane.go", "--direction", direction }, { detach = true })
+      end
+    end, { desc = "Go to " .. direction .. " window or Herdr pane" })
+  end
+end

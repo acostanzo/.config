@@ -27,6 +27,10 @@
 !herdr/
 !herdr/config.toml
 
+!herdr-app/
+!herdr-app/keys.json
+herdr-app/AGENTS.md
+
 !zsh/
 zsh/*
 !zsh/.zshenv

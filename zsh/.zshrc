@@ -68,3 +68,15 @@ eval "$(zoxide init zsh)"
 
 # ── Local config (machine-specific, not committed) ─
 [[ -f "$ZDOTDIR/.zshrc.local" ]] && source "$ZDOTDIR/.zshrc.local"
+
+# ── Herdr app pane navigation ────────────────────
+# Ctrl+H/J/K/L moves to the neighboring Herdr pane; Neovim handles its own splits.
+if [[ -n "$HC_TERMINAL_ID" && -z "$HERDR_PANE_ID" ]] && (( $+commands[herdr-app] )); then
+  for _key _dir in h left j down k up l right; do
+    eval "_herdr_pane_$_dir() { herdr-app do pane.go --direction $_dir >/dev/null 2>&1 &! }"
+    zle -N _herdr_pane_$_dir
+    bindkey -M viins "^${(U)_key}" _herdr_pane_$_dir
+    bindkey -M vicmd "^${(U)_key}" _herdr_pane_$_dir
+  done
+  unset _key _dir
+fi

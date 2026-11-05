@@ -93,6 +93,22 @@ source "$ZDOTDIR/.zshenv"
   so Neovim normal-mode splits receive navigation first.
 - Reload Herdr with `herdr server reload-config`; restart Neovim for Lua changes.
 
+### Herdr App
+
+- `herdr-app/keys.json` is the only tracked Herdr app file. The app writes the
+  rest of `herdr-app/` (its guide, type files, shipped mods and layouts, state).
+- `herdr-app/AGENTS.md` is the app's own guide to keys, settings, layouts and
+  mods; read it before changing the app's config.
+- `keys.json` adds the old Herdr agent, space and tab shortcuts on top of the
+  app's defaults. The app applies edits live and reports problems in
+  `herdr-app/keys.error` and `herdr-app status`.
+- Ctrl+H/J/K/L has no app binding. Inside the app (`HC_TERMINAL_ID` set,
+  `HERDR_PANE_ID` unset), `nvim/lua/config/keymaps.lua` moves between Neovim
+  splits and runs `herdr-app do pane.go` at an edge, and `zsh/.zshrc` binds the
+  same keys to `pane.go`. Other programs receive the keys.
+- Not migrated: agent-by-number shortcuts (the app has no such command) and
+  the agents list's "Grouped by space" sort, which is set from its sort button.
+
 ### Window Manager
 
 - `aerospace/aerospace.toml` defines tiling behavior, gaps, workspaces, vim-style
@@ -151,6 +167,13 @@ For Herdr changes:
 - Run `herdr server reload-config` and `herdr plugin action list`.
 - Verify Ctrl+H/J/K/L within Neovim splits and across an editor edge into a
   neighboring Herdr pane.
+
+For Herdr app changes:
+
+- Check that `herdr-app/keys.error` doesn't exist and `herdr-app status` lists
+  no errors.
+- Verify Ctrl+H/J/K/L in a new zsh, within Neovim splits, and across an editor
+  edge into a neighboring pane.
 
 For AeroSpace changes:
 

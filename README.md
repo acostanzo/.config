@@ -71,6 +71,18 @@ herdr server reload-config
 Restart Neovim after changing its plugin configuration. Plugin installations and
 Herdr runtime state remain ignored; only `herdr/config.toml` is tracked.
 
+## Herdr App
+
+The Herdr desktop app (`herdr-app`) is configured separately. Only
+`herdr-app/keys.json` is tracked; the app writes everything else in that folder.
+It keeps the app's default shortcuts and adds the agent, workspace and tab
+shortcuts above, except Ctrl+Alt+1–9, which the app can't do.
+
+Ctrl+H/J/K/L works the same way as in Herdr: Neovim moves through its splits
+and crosses into the neighboring pane at an edge, and a zsh prompt moves between
+panes. The Neovim side lives in `nvim/lua/config/keymaps.lua` and the shell side
+in `zsh/.zshrc`. In other programs, such as agents, the keys go to the program.
+
 ## Day-to-Day Use
 
 ```bash
