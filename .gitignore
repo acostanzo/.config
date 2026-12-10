@@ -20,6 +20,8 @@
 !brew/
 !brew/**/*
 
+!finicky/
+!finicky/**/*
 
 !ghostty/
 !ghostty/**/*

@@ -17,6 +17,7 @@ if OS.mac?
   brew "pinentry-mac"
   cask "1password-cli"
   cask "alfred"
+  cask "finicky"
   cask "font-hack-nerd-font"
   cask "font-monaspice-nerd-font", args: { force: true }
   cask "ghostty"
